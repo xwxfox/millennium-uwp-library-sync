@@ -71,6 +71,21 @@ local function subtract_decimal_strings(a, b)
     return res
 end
 
+-- Returns the matching user with the newest login timestamp, or nil.
+local function latest_user(users, matches)
+    local best, best_time = nil, -1
+    for _, entry in ipairs(users) do
+        local values = entry.values or {}
+        if matches(values) then
+            local time = tonumber(values["Timestamp"] or values["timestamp"]) or 0
+            if time > best_time then
+                best, best_time = entry, time
+            end
+        end
+    end
+    return best
+end
+
 local function current_steam_user_ids()
     local steam_root = millennium.steam_path()
     local loginusers_path = fs.join(steam_root, "config", "loginusers.vdf")
@@ -94,14 +109,18 @@ local function current_steam_user_ids()
         end
     end
 
+    -- Newer Steam clients write "AutoLogin" and omit "MostRecent"/"AllowAutoLogin".
     if not most_recent then
-        for _, entry in ipairs(users) do
-            local values = entry.values or {}
-            if tostring(values["AllowAutoLogin"] or values["allowautologin"] or "0") == "1" then
-                most_recent = entry
-                break
-            end
-        end
+        most_recent = latest_user(users, function(values)
+            return tostring(values["AutoLogin"] or values["autologin"]
+                or values["AllowAutoLogin"] or values["allowautologin"] or "0") == "1"
+        end)
+    end
+
+    if not most_recent then
+        most_recent = latest_user(users, function(values)
+            return tonumber(values["Timestamp"] or values["timestamp"]) ~= nil
+        end)
     end
 
     if not most_recent then
