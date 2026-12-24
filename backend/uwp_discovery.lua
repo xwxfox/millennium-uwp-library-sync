@@ -5,10 +5,15 @@ local constants = require("constants")
 local helpers = require("helpers")
 local config = require("config")
 
+-- Assets that were not found arrive as JSON null, which cjson decodes to a truthy userdata.
+local function is_usable_asset(path)
+    return type(path) == "string" and path ~= "" and fs.exists(path)
+end
+
 local function choose_asset(game)
-    if game.icon and game.icon ~= "" and fs.exists(game.icon) then return game.icon end
-    if game.cover and game.cover ~= "" and fs.exists(game.cover) then return game.cover end
-    if game.hero and game.hero ~= "" and fs.exists(game.hero) then return game.hero end
+    if is_usable_asset(game.icon) then return game.icon end
+    if is_usable_asset(game.cover) then return game.cover end
+    if is_usable_asset(game.hero) then return game.hero end
     return "\"\""
 end
 
@@ -285,7 +290,12 @@ $joined | ConvertTo-Json -Depth 5
         .. temp_script
         .. [[' | Out-File -FilePath ']]
         .. out_json
-        .. [[' -Encoding ascii"]]
+        .. [[' -Encoding utf8"]]
+
+    -- Drop the previous scan so a failed run can't be mistaken for a fresh result.
+    if fs.exists(out_json) then
+        fs.remove(out_json)
+    end
 
     utils.exec(cmd)
 

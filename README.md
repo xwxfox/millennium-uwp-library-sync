@@ -73,7 +73,7 @@ You can disable this blocklist entirely by toggling **Default DisableList** in t
 | `sync.lua`           | Orchestrates the sync process: reads/writes `shortcuts.vdf`.             |
 | `uwp_discovery.lua`  | PowerShell discovery, asset path resolution, and game merging logic.   |
 | `vdf.lua`            | Binary VDF parser/serializer for `shortcuts.vdf`.                      |
-| `client_manager.lua` | Steam restart logic and secure image reading (data URLs).              |
+| `client_manager.lua` | UWP launcher script and secure image reading (data URLs).              |
 | `config.lua`         | Persistent configuration (disabled shortcuts, auto‑sync flag, etc.).   |
 | `steam_user.lua`     | Detects the currently logged‑in Steam user from `loginusers.vdf`.      |
 | `frontend/`          | React + TypeScript UI (settings page, management modal).               |

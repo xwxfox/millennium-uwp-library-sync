@@ -1,0 +1,3 @@
+# Rollup needs the compiler API that TypeScript 7 removed.
+overrides:
+  "@steambrew/ttc>typescript": "5.9.3"

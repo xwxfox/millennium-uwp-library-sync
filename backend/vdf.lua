@@ -162,7 +162,9 @@ local function shortcut_from_map(map)
         DevkitOverrideAppID = 0,
         LastPlayTime = 0,
         FlatpakAppID = "",
-        tags = {}
+        tags = {},
+        -- Original fields, written back verbatim unless the plugin replaces this entry.
+        raw_map = map
     }
 
     for i = 1, #map do
@@ -303,7 +305,7 @@ local function serialize_shortcuts_vdf(doc)
     local shortcuts = doc.shortcuts or {}
     local shortcut_maps = {}
     for i = 1, #shortcuts do
-        shortcut_maps[i] = shortcut_to_map(shortcuts[i])
+        shortcut_maps[i] = shortcuts[i].raw_map or shortcut_to_map(shortcuts[i])
     end
     logger:info("Serializing " .. tostring(#shortcuts) .. " shortcuts to VDF")
     return write_vdf_root_shortcuts(shortcut_maps)

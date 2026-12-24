@@ -145,10 +145,6 @@ function resync_library()
     return cjson.encode(result)
 end
 
-function restart_steam_client()
-    client_manager.restart_steam_client()
-end
-
 function read_image_as_data_url(path)
     if type(path) ~= "string" or path == "" then
         logger:error("read_image_as_data_url expected non-empty string path")
@@ -177,6 +173,5 @@ return {
     set_default_disablelist_enabled = set_default_disablelist_enabled,
     set_auto_resync_on_startup = set_auto_resync_on_startup,
     resync_library = resync_library,
-    restart_steam_client = restart_steam_client,
     read_image_as_data_url = read_image_as_data_url,
 }

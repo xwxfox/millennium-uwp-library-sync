@@ -2,14 +2,6 @@ local utils = require("utils")
 local fs = require("fs")
 local logger = require("logger")
 
-local function restart_steam_client()
-    logger:info("Restarting Steam client")
-    local ok, err = utils.exec([[powershell -WindowStyle Hidden -NoProfile -Command "Start-Process \"$((Get-ItemProperty 'HKLM:\SOFTWARE\WOW6432Node\Valve\Steam').InstallPath)\steam.exe\" -ArgumentList '-shutdown'; do { Start-Sleep -Seconds 1 } while (Get-Process -Name 'Steam' -ErrorAction SilentlyContinue); Start-Process \"$((Get-ItemProperty 'HKLM:\SOFTWARE\WOW6432Node\Valve\Steam').InstallPath)\steam.exe\""]])
-    if not ok then
-        logger:error("Failed to restart Steam client: " .. tostring(err))
-    end
-end
-
 -- Helper to check if a path is within allowed UWP directories
 local function is_valid_uwp_path(path)
     local normalized_path = path:gsub("\\", "/"):lower()
@@ -181,7 +173,6 @@ Add-Type -TypeDefinition $csharp -ReferencedAssemblies "System.dll", "System.Run
 end
 
 return {
-    restart_steam_client = restart_steam_client,
     read_image = read_image,
     write_uwp_launcher_script = write_uwp_launcher_script
 }

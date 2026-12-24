@@ -64,6 +64,5 @@ return {
     set_default_disablelist_enabled = backend.set_default_disablelist_enabled,
     set_auto_resync_on_startup = backend.set_auto_resync_on_startup,
     resync_library = backend.resync_library,
-    restart_steam_client = backend.restart_steam_client,
     read_image_as_data_url = backend.read_image_as_data_url,
 }

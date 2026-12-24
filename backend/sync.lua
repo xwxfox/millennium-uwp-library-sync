@@ -9,7 +9,7 @@ local vdf = require("vdf")
 local uwp_discovery = require("uwp_discovery")
 
 local function shortcuts_vdf_path()
-    local steam_root = fs.current_path()
+    local steam_root = millennium.steam_path()
     local ids = steam_user.current_steam_user_ids()
     return fs.join(steam_root, "userdata", ids.steam3, "config", "shortcuts.vdf")
 end
