@@ -104,7 +104,8 @@ const SettingsContent = () => {
 
         try {
             if (!(await saveDisabled(ids))) throw new Error();
-            if (!(await runResync())) throw new Error();
+            const r = await runResync();
+            if (!r.success) throw new Error(r.message);
 
             setDisabledIds(ids);
             await refreshManagedOnly();

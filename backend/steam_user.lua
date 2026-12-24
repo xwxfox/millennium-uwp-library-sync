@@ -1,4 +1,5 @@
 local fs = require("fs")
+local millennium = require("millennium")
 local utils = require("utils")
 local constants = require("constants")
 local helpers = require("helpers")
@@ -71,7 +72,7 @@ local function subtract_decimal_strings(a, b)
 end
 
 local function current_steam_user_ids()
-    local steam_root = fs.current_path()
+    local steam_root = millennium.steam_path()
     local loginusers_path = fs.join(steam_root, "config", "loginusers.vdf")
 
     local raw, err = utils.read_file(loginusers_path)

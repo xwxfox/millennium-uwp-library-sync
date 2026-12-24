@@ -13,13 +13,17 @@ const setDefaultDisableListEnabled = callable<[{ bool: boolean }], boolean>('set
 const setAutoResyncOnStartup = callable<[{ bool: boolean }], boolean>('set_auto_resync_on_startup');
 
 const resyncLibrary = callable<[], string>('resync_library');
-const restartSteamClient = callable<[], boolean>('restart_steam_client');
 const readImageAsDataUrl = callable<[{ path: string }], string>('read_image_as_data_url');
 
 // wrapped and parsed
-export async function restartSteam() {
-    return await restartSteamClient();
+// Steam restarts itself: Millennium kills the backend and its child processes when Steam exits,
+// so a backend script can't survive long enough to start Steam again.
+export function restartSteam() {
+    SteamClient.User.StartRestart(false);
 }
+
+// callable() resolves to JSON text at runtime, so a backend `false` arrives as the string "false".
+const isTrue = (value: unknown) => value === true || value === 'true';
 
 export async function readImageAsDataURL(path: string): Promise<string> {
     return await readImageAsDataUrl({ path });
@@ -45,15 +49,15 @@ export async function loadManagedShortcuts(): Promise<ManagedShortcut[]> {
 }
 
 export async function saveDisabled(ids: string[]) {
-	return setDisabledShortcuts({ json: JSON.stringify({ ids }) });
+	return isTrue(await setDisabledShortcuts({ json: JSON.stringify({ ids }) }));
 }
 
 export async function saveDefaultDisableList(enabled: boolean) {
-	return setDefaultDisableListEnabled({ bool: enabled });
+	return isTrue(await setDefaultDisableListEnabled({ bool: enabled }));
 }
 
 export async function saveAutoResync(enabled: boolean) {
-	return setAutoResyncOnStartup({ bool: enabled });
+	return isTrue(await setAutoResyncOnStartup({ bool: enabled }));
 }
 
 export async function runResync(): Promise<ResyncResult> {
